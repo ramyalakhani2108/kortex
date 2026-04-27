@@ -1,0 +1,195 @@
+---
+title: "Getting Started with Kortex"
+date: "2026-04-26"
+description: "A comprehensive guide to setting up and using Kortex for your blogging needs."
+tags: ["guide", "getting-started", "tutorial"]
+---
+
+# Getting Started with Kortex
+
+Welcome! This guide will walk you through everything you need to know to get started with Kortex.
+
+## Installation
+
+First, make sure you have Node.js 18+ installed. Then clone the repository and install dependencies:
+
+```bash
+git clone https://github.com/your-username/kortex
+cd kortex
+npm install
+npm run dev
+```
+
+Your blog will be available at `http://localhost:3000`.
+
+## Writing Your First Post
+
+### Step 1: Create an MDX File
+
+Create a new file in `/content/blog/my-first-post.mdx`:
+
+```mdx
+---
+title: "My First Post"
+date: "2026-04-27"
+description: "This is my first post"
+tags: ["first", "blog"]
+---
+
+# Hello World!
+
+This is my first post on Kortex.
+```
+
+### Step 2: View Your Post
+
+Navigate to `http://localhost:3000/blog/my-first-post`
+
+Your post will be automatically rendered with:
+- Syntax highlighting for code blocks
+- Responsive design
+- SEO optimization
+
+## Features Guide
+
+### 1. Blog Listing
+Visit `/blog` to see all published posts sorted by date (newest first).
+
+### 2. Individual Posts
+Each post has its own page at `/blog/[slug]` with:
+- Full post content
+- Meta information (date, tags)
+- Social sharing ready
+- SEO meta tags
+
+### 3. SEO Support
+- **Sitemap**: Automatically generated at `/api/sitemap.xml`
+- **RSS Feed**: Available at `/api/rss.xml`
+- **Meta Tags**: Each post includes OG tags and Twitter cards
+
+### 4. Optional Database
+
+When you're ready to add:
+- Page view tracking
+- Comments
+- Post metadata storage
+
+Set up MySQL by:
+
+1. Updating `.env.local` with your MAMP credentials
+2. Running `npm run db:setup`
+3. Using the `/api` routes for data operations
+
+## Project Structure
+
+```
+kortex/
+├── app/
+│   ├── page.tsx              # Home page
+│   ├── blog/
+│   │   ├── page.tsx          # Blog listing
+│   │   └── [slug]/
+│   │       └── page.tsx      # Individual post
+│   ├── api/
+│   │   ├── rss.xml.ts        # RSS feed
+│   │   └── health.ts         # Health check
+│   └── layout.tsx            # Root layout
+├── content/
+│   └── blog/
+│       ├── welcome.mdx
+│       └── getting-started.mdx
+├── lib/
+│   ├── mdx.ts               # MDX utilities
+│   ├── db.ts                # Database utilities
+│   ├── seo.ts               # SEO utilities
+│   └── cache.ts             # Cache helpers
+└── public/                   # Static assets
+```
+
+## Deployment
+
+### Cloudflare Pages
+
+Kortex is optimized for Cloudflare Pages:
+
+```bash
+npm run build
+wrangler pages deploy dist
+```
+
+### Vercel
+
+Connect your GitHub repository to Vercel for automatic deployments.
+
+```bash
+npm run build
+# Vercel handles deployment automatically
+```
+
+## Troubleshooting
+
+### Posts not showing up?
+- Ensure MDX files are in `/content/blog/`
+- Check the filename matches the URL slug
+- Verify frontmatter is properly formatted (YAML between --- markers)
+
+### Database connection issues?
+- Verify MAMP is running on port 8889
+- Check `.env.local` has correct credentials
+- Run `npm run db:setup` to initialize tables
+
+### Build errors?
+- Clear `.next` directory: `rm -rf .next`
+- Reinstall dependencies: `rm -rf node_modules && npm install`
+- Check Node.js version: `node --version` (need 18+)
+
+## Advanced Features
+
+### Custom Components in MDX
+
+Create reusable components in your posts:
+
+```jsx
+export const Alert = ({ children, type = 'info' }) => (
+  <div className={`p-4 rounded ${
+    type === 'warning' ? 'bg-yellow-100' : 'bg-blue-100'
+  }`}>
+    {children}
+  </div>
+);
+
+<Alert type="warning">This is important!</Alert>
+```
+
+### Dynamic Content
+
+Since MDX supports JSX, you can make truly interactive posts:
+
+```jsx
+export const Counter = () => {
+  const [count, setCount] = useState(0);
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      Clicks: {count}
+    </button>
+  );
+};
+```
+
+## Next Steps
+
+1. ✅ Installation complete
+2. ✅ Created first post
+3. → Deploy your blog
+4. → Add more posts
+5. → Set up analytics
+6. → Configure custom domain
+
+## Support
+
+For issues or questions:
+- Check the [README](https://github.com/your-repo/README.md)
+- Open an issue on GitHub
+- Check the documentation
+
+Happy blogging! 📚✨
